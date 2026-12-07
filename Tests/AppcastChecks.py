@@ -11,14 +11,14 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 
-MULTI_VERSION_NOTES = """# ViveBrush 0.2.1
+MULTI_VERSION_NOTES = """# VibeBrush 0.2.1
 
 - Fix toolbar safe area for notch displays
 - Exit annotation on focus or Space change
 
 Apple Silicon only.
 
-# ViveBrush 0.2.0
+# VibeBrush 0.2.0
 
 - Signed in-app updates via Sparkle
 - Manual color picker and optional rotation
@@ -28,7 +28,7 @@ Apple Silicon only.
 class AppcastChecks(unittest.TestCase):
     def setUp(self):
         self.repo_root = Path(__file__).resolve().parents[1]
-        self.temporary = tempfile.TemporaryDirectory(prefix='vivebrush-appcast-test-')
+        self.temporary = tempfile.TemporaryDirectory(prefix='vibebrush-appcast-test-')
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         (self.root / 'scripts').mkdir()
@@ -42,7 +42,7 @@ class AppcastChecks(unittest.TestCase):
     def set_version(self, version, build):
         self.version = version
         self.info = dict(
-            CFBundleIdentifier='com.vivebrush.app',
+            CFBundleIdentifier='com.vibebrush.app',
             CFBundleShortVersionString=version,
             CFBundleVersion=build,
             CFBundleIconFile='AppIcon',
@@ -55,19 +55,19 @@ class AppcastChecks(unittest.TestCase):
         (self.root / 'Resources/Info.plist').write_bytes(plistlib.dumps(self.info))
         self.directory = self.root / 'dist' / version
         self.directory.mkdir(parents=True, exist_ok=True)
-        self.archive = self.directory / f'ViveBrush-{version}-arm64.app.zip'
-        self.dmg = self.directory / f'ViveBrush-{version}-arm64.dmg'
+        self.archive = self.directory / f'VibeBrush-{version}-arm64.app.zip'
+        self.dmg = self.directory / f'VibeBrush-{version}-arm64.dmg'
         self.url = 'https://example.com/' + self.archive.name
         self.dmg.write_bytes(b'dummy dmg')
         self.package(self.info)
 
     def package(self, info):
         with zipfile.ZipFile(self.archive, 'w') as package:
-            package.writestr('ViveBrush.app/Contents/Info.plist', plistlib.dumps(info))
+            package.writestr('VibeBrush.app/Contents/Info.plist', plistlib.dumps(info))
 
     def run_script(self, *args, env=None):
         merged_env = os.environ.copy()
-        for key in ('SPARKLE_ED_KEY_FILE', 'SPARKLE_PRIVATE_KEY', 'VIVEBRUSH_RELEASE_NOTES'):
+        for key in ('SPARKLE_ED_KEY_FILE', 'SPARKLE_PRIVATE_KEY', 'VIBEBRUSH_RELEASE_NOTES'):
             merged_env.pop(key, None)
         if env:
             merged_env.update(env)
@@ -130,13 +130,13 @@ class AppcastChecks(unittest.TestCase):
 
     def test_notes_overrides(self):
         self.set_version('0.9.9', '99')
-        env_res = self.run_script('--print-notes', env={'VIVEBRUSH_RELEASE_NOTES': 'Env override note'})
+        env_res = self.run_script('--print-notes', env={'VIBEBRUSH_RELEASE_NOTES': 'Env override note'})
         self.assertEqual(env_res.returncode, 0, env_res.stderr)
         self.assertEqual(env_res.stdout.strip(), 'Env override note')
 
         cli_res = self.run_script(
             '--notes', 'CLI override note', '--print-notes',
-            env={'VIVEBRUSH_RELEASE_NOTES': 'Env override note'},
+            env={'VIBEBRUSH_RELEASE_NOTES': 'Env override note'},
         )
         self.assertEqual(cli_res.returncode, 0, cli_res.stderr)
         self.assertEqual(cli_res.stdout.strip(), 'CLI override note')
@@ -149,13 +149,13 @@ class AppcastChecks(unittest.TestCase):
 
         (self.root / 'RELEASE_NOTES.md').write_text(MULTI_VERSION_NOTES, encoding='utf-8')
         self.set_version('0.9.9', '99')
-        self.reject("missing section '# ViveBrush 0.9.9'")
+        self.reject("missing section '# VibeBrush 0.9.9'")
 
-        (self.root / 'RELEASE_NOTES.md').write_text('# ViveBrush 0.2.10\n\n- Other release\n', encoding='utf-8')
+        (self.root / 'RELEASE_NOTES.md').write_text('# VibeBrush 0.2.10\n\n- Other release\n', encoding='utf-8')
         self.set_version('0.2.1', '5')
-        self.reject("missing section '# ViveBrush 0.2.1'")
+        self.reject("missing section '# VibeBrush 0.2.1'")
 
-        (self.root / 'RELEASE_NOTES.md').write_text('# ViveBrush 0.2.1\n\nNo bullets here.\n', encoding='utf-8')
+        (self.root / 'RELEASE_NOTES.md').write_text('# VibeBrush 0.2.1\n\nNo bullets here.\n', encoding='utf-8')
         self.reject('has no release note bullets')
 
     def test_missing_sparkle_ed_key_file(self):
@@ -284,7 +284,7 @@ out.chmod(0o755)
 
     def test_repository_release_notes_match_info_plist(self):
         clean_env = os.environ.copy()
-        clean_env.pop('VIVEBRUSH_RELEASE_NOTES', None)
+        clean_env.pop('VIBEBRUSH_RELEASE_NOTES', None)
         result = subprocess.run(
             ['bash', str(self.repo_root / 'scripts/create-appcast.sh'), '--print-notes'],
             cwd=self.repo_root,

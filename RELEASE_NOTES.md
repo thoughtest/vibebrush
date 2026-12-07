@@ -1,3 +1,12 @@
+# VibeBrush 0.2.2
+
+- 앱 이름, 프로젝트명, 번들 식별자(`com.vibebrush.app`) 및 GitHub 저장소 주소(`thoughtest/vibebrush`)를 **VibeBrush**로 변경했습니다.
+- 연필 메뉴의 **로그인 시 자동 시작** 기능을 포함하며, 기존 `ViveBrush.app` 사용자는 이번 `VibeBrush 0.2.2` DMG를 한 번 직접 설치하면 이후 버전부터 앱 내 자동 업데이트를 사용할 수 있습니다.
+
+Apple Silicon (M1 이상), macOS 14 이상을 지원합니다.
+
+이 패키지는 ad-hoc 앱 서명과 Sparkle 업데이트 서명을 사용합니다. Apple Developer ID 서명과 공증은 포함하지 않아 처음 실행할 때 macOS 보안 경고가 나타날 수 있습니다.
+
 # ViveBrush 0.2.1
 
 - 연필 메뉴에 **로그인 시 자동 시작** 옵션을 추가해 Mac 시작 시 ViveBrush를 자동으로 실행할 수 있습니다.

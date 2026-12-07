@@ -51,7 +51,7 @@ struct LoginItemNotice: Equatable {
 
 @MainActor
 final class LoginItemManager: ObservableObject {
-    static let requiresApprovalMessage = "시스템 설정 → 일반 → 로그인 항목에서 ViveBrush를 허용해 주세요."
+    static let requiresApprovalMessage = "시스템 설정 → 일반 → 로그인 항목에서 VibeBrush를 허용해 주세요."
     static let restoreAfterUpdateKey = "restoreLoginItemAfterSparkleUpdate"
 
     @Published private(set) var status: LoginItemStatus
@@ -63,7 +63,7 @@ final class LoginItemManager: ObservableObject {
     private let bundlePathProvider: () -> String
     private let userDefaults: UserDefaults
     private let noticePresenter: @MainActor (LoginItemNotice, @escaping @MainActor () -> Void) -> Void
-    private let logger = Logger(subsystem: "com.vivebrush.app", category: "LoginItem")
+    private let logger = Logger(subsystem: "com.vibebrush.app", category: "LoginItem")
 
     init(
         service: any LoginItemService = SystemLoginItemService(),
@@ -84,7 +84,7 @@ final class LoginItemManager: ObservableObject {
     nonisolated static func registrationError(bundlePath: String) -> String? {
         let normalizedPath = URL(fileURLWithPath: bundlePath).path
         guard !normalizedPath.hasPrefix("/Volumes/") else {
-            return "먼저 ViveBrush.app을 응용 프로그램 폴더로 옮긴 뒤 자동 시작을 켜세요."
+            return "먼저 VibeBrush.app을 응용 프로그램 폴더로 옮긴 뒤 자동 시작을 켜세요."
         }
         guard URL(fileURLWithPath: normalizedPath).pathExtension == "app" else {
             return "앱 번들(.app)에서 실행할 때만 로그인 시 자동 시작을 설정할 수 있습니다."
@@ -176,7 +176,7 @@ final class LoginItemManager: ObservableObject {
                     service.openSystemSettings()
                 }
             case .notRegistered, .notFound:
-                let message = "시스템에서 로그인 시 자동 시작 등록을 확인하지 못했습니다. 응용 프로그램 폴더의 ViveBrush.app에서 다시 시도하거나 시스템 설정 → 일반 → 로그인 항목에서 직접 추가해 주세요."
+                let message = "시스템에서 로그인 시 자동 시작 등록을 확인하지 못했습니다. 응용 프로그램 폴더의 VibeBrush.app에서 다시 시도하거나 시스템 설정 → 일반 → 로그인 항목에서 직접 추가해 주세요."
                 statusMessage = message
                 if interactive {
                     presentSettingsNotice(title: "자동 시작 확인 필요", message: message)
@@ -277,7 +277,7 @@ struct LoginItemToggle: View {
                 loginItem.setEnabled(enabled, interactive: true)
             }
         ))
-        .help("Mac에 로그인할 때 ViveBrush를 자동으로 시작합니다")
+        .help("Mac에 로그인할 때 VibeBrush를 자동으로 시작합니다")
         .accessibilityIdentifier("loginItemToggle")
 
         if loginItem.status == .requiresApproval {

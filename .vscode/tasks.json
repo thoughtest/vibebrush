@@ -2,20 +2,20 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "ViveBrush: Build",
+      "label": "VibeBrush: Build",
       "type": "process",
       "command": "${workspaceFolder}/scripts/build.sh",
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": []
     },
     {
-      "label": "ViveBrush: Run",
+      "label": "VibeBrush: Run",
       "type": "process",
       "command": "${workspaceFolder}/scripts/run.sh",
       "problemMatcher": []
     },
     {
-      "label": "ViveBrush: Test",
+      "label": "VibeBrush: Test",
       "type": "process",
       "command": "${workspaceFolder}/scripts/test.sh",
       "group": "test",

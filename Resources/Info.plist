@@ -5,21 +5,21 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>ko</string>
     <key>CFBundleExecutable</key>
-    <string>ViveBrush</string>
+    <string>VibeBrush</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>com.vivebrush.app</string>
+    <string>com.vibebrush.app</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>ViveBrush</string>
+    <string>VibeBrush</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>0.2.1</string>
+    <string>0.2.2</string>
     <key>CFBundleVersion</key>
-    <string>6</string>
+    <string>7</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>LSUIElement</key>
@@ -29,7 +29,7 @@
     <key>NSHumanReadableCopyright</key>
     <string>© 2026 thoughtest</string>
     <key>SUFeedURL</key>
-    <string>https://raw.githubusercontent.com/thoughtest/vivebrush/main/updates/appcast.xml</string>
+    <string>https://raw.githubusercontent.com/thoughtest/vibebrush/main/updates/appcast.xml</string>
     <key>SUPublicEDKey</key>
     <string>mLSbBliltAKT5YWcSLjWZLwkgH0DxFCbfsjYEn8Vw8Q=</string>
     <key>SUEnableAutomaticChecks</key>

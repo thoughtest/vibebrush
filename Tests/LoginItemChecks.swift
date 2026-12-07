@@ -56,23 +56,23 @@ struct LoginItemChecks {
 
     static func bundlePathValidationChecks() throws {
         try check(
-            LoginItemManager.registrationError(bundlePath: "/Applications/ViveBrush.app") == nil,
+            LoginItemManager.registrationError(bundlePath: "/Applications/VibeBrush.app") == nil,
             "Applications bundle path must be allowed"
         )
         try check(
-            LoginItemManager.registrationError(bundlePath: "/Applications/ViveBrush.app/") == nil,
+            LoginItemManager.registrationError(bundlePath: "/Applications/VibeBrush.app/") == nil,
             "Trailing slash on .app path must still be recognized"
         )
         try check(
-            LoginItemManager.registrationError(bundlePath: "/Users/tester/Applications/ViveBrush.app") == nil,
+            LoginItemManager.registrationError(bundlePath: "/Users/tester/Applications/VibeBrush.app") == nil,
             "User Applications bundle path must be allowed"
         )
-        let dmgError = LoginItemManager.registrationError(bundlePath: "/Volumes/ViveBrush/ViveBrush.app")
+        let dmgError = LoginItemManager.registrationError(bundlePath: "/Volumes/VibeBrush/VibeBrush.app")
         try check(
             dmgError?.contains("응용 프로그램") == true,
             "Disk image bundle path must be rejected"
         )
-        let rawBinaryError = LoginItemManager.registrationError(bundlePath: "/tmp/ViveBrush")
+        let rawBinaryError = LoginItemManager.registrationError(bundlePath: "/tmp/VibeBrush")
         try check(
             rawBinaryError?.contains(".app") == true,
             "Non-bundle executable path must be rejected"
@@ -81,7 +81,7 @@ struct LoginItemChecks {
 
     @MainActor
     static func enableDisableFlowChecks() throws {
-        let suiteName = "com.vivebrush.tests.loginitem.\(UUID().uuidString)"
+        let suiteName = "com.vibebrush.tests.loginitem.\(UUID().uuidString)"
         guard let defaults = UserDefaults(suiteName: suiteName) else {
             throw Failure(message: "Could not allocate temporary UserDefaults suite")
         }
@@ -91,7 +91,7 @@ struct LoginItemChecks {
         var notices: [LoginItemNotice] = []
         let dmgManager = LoginItemManager(
             service: service,
-            bundlePathProvider: { "/Volumes/ViveBrush 0.2.1/ViveBrush.app" },
+            bundlePathProvider: { "/Volumes/VibeBrush 0.2.2/VibeBrush.app" },
             userDefaults: defaults,
             noticePresenter: { notice, _ in notices.append(notice) }
         )
@@ -103,7 +103,7 @@ struct LoginItemChecks {
         notices.removeAll()
         let manager = LoginItemManager(
             service: service,
-            bundlePathProvider: { "/Applications/ViveBrush.app" },
+            bundlePathProvider: { "/Applications/VibeBrush.app" },
             userDefaults: defaults,
             noticePresenter: { notice, _ in notices.append(notice) }
         )
@@ -118,7 +118,7 @@ struct LoginItemChecks {
 
     @MainActor
     static func approvalAndErrorChecks() throws {
-        let suiteName = "com.vivebrush.tests.loginitem.\(UUID().uuidString)"
+        let suiteName = "com.vibebrush.tests.loginitem.\(UUID().uuidString)"
         guard let defaults = UserDefaults(suiteName: suiteName) else {
             throw Failure(message: "Could not allocate temporary UserDefaults suite")
         }
@@ -130,7 +130,7 @@ struct LoginItemChecks {
         var openActionCount = 0
         let manager = LoginItemManager(
             service: service,
-            bundlePathProvider: { "/Applications/ViveBrush.app" },
+            bundlePathProvider: { "/Applications/VibeBrush.app" },
             userDefaults: defaults,
             noticePresenter: { notice, openSettings in
                 notices.append(notice)
@@ -178,7 +178,7 @@ struct LoginItemChecks {
 
     @MainActor
     static func externalRefreshChecks() throws {
-        let suiteName = "com.vivebrush.tests.loginitem.\(UUID().uuidString)"
+        let suiteName = "com.vibebrush.tests.loginitem.\(UUID().uuidString)"
         guard let defaults = UserDefaults(suiteName: suiteName) else {
             throw Failure(message: "Could not allocate temporary UserDefaults suite")
         }
@@ -187,7 +187,7 @@ struct LoginItemChecks {
         let service = MockLoginItemService()
         let manager = LoginItemManager(
             service: service,
-            bundlePathProvider: { "/Applications/ViveBrush.app" },
+            bundlePathProvider: { "/Applications/VibeBrush.app" },
             userDefaults: defaults,
             noticePresenter: { _, _ in }
         )
@@ -212,7 +212,7 @@ struct LoginItemChecks {
 
     @MainActor
     static func sparkleUpdateRestoreChecks() throws {
-        let suiteName = "com.vivebrush.tests.loginitem.\(UUID().uuidString)"
+        let suiteName = "com.vibebrush.tests.loginitem.\(UUID().uuidString)"
         guard let defaults = UserDefaults(suiteName: suiteName) else {
             throw Failure(message: "Could not allocate temporary UserDefaults suite")
         }
@@ -221,7 +221,7 @@ struct LoginItemChecks {
         let service = MockLoginItemService()
         let current = LoginItemManager(
             service: service,
-            bundlePathProvider: { "/Applications/ViveBrush.app" },
+            bundlePathProvider: { "/Applications/VibeBrush.app" },
             userDefaults: defaults,
             noticePresenter: { _, _ in }
         )
@@ -247,7 +247,7 @@ struct LoginItemChecks {
         var relaunchNotices = 0
         let relaunched = LoginItemManager(
             service: service,
-            bundlePathProvider: { "/Applications/ViveBrush.app" },
+            bundlePathProvider: { "/Applications/VibeBrush.app" },
             userDefaults: defaults,
             noticePresenter: { _, _ in relaunchNotices += 1 }
         )
@@ -266,7 +266,7 @@ struct LoginItemChecks {
         service.registerResult = .requiresApproval
         let relaunchedApproval = LoginItemManager(
             service: service,
-            bundlePathProvider: { "/Applications/ViveBrush.app" },
+            bundlePathProvider: { "/Applications/VibeBrush.app" },
             userDefaults: defaults,
             noticePresenter: { _, _ in relaunchNotices += 1 }
         )

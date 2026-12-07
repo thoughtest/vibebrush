@@ -1,10 +1,10 @@
-# ViveBrush
+# VibeBrush
 
 실시간 macOS 화면 위에 투명한 창을 올려 선택한 색으로 자유롭게 판서하는 Swift / SwiftUI 앱입니다. 업데이트 확인·설치에는 [Sparkle](https://sparkle-project.org/) 프레임워크를 사용합니다.
 
 ## 개발 및 서명 상태
 
-현재 버전은 **v0.2.1 / 빌드 6**입니다. 소스와 릴리즈는 공개 저장소에서 제공하며, 업데이트 확인에 GitHub 로그인이 필요하지 않습니다. 앱 내 업데이트 확인·다운로드·설치·재시작, 로그인 시 자동 시작, 수동 색 선택, 안전 영역 기반 도구 모음 및 포커스·Space 전환 시 판서 안전 종료를 지원합니다. 변경 사항은 [릴리즈 노트](RELEASE_NOTES.md)를 확인하세요.
+현재 버전은 **v0.2.2 / 빌드 7**입니다. 소스와 릴리즈는 공개 저장소에서 제공하며, 업데이트 확인에 GitHub 로그인이 필요하지 않습니다. 앱 내 업데이트 확인·다운로드·설치·재시작, 로그인 시 자동 시작, 수동 색 선택, 안전 영역 기반 도구 모음 및 포커스·Space 전환 시 판서 안전 종료를 지원합니다. 변경 사항은 [릴리즈 노트](RELEASE_NOTES.md)를 확인하세요.
 
 이 프로젝트는 개인 Mac에서 다음 두 종류의 서명을 사용합니다.
 
@@ -27,10 +27,10 @@ swift package resolve
 
 ## Apple Silicon 릴리즈 설치
 
-[GitHub Releases](https://github.com/thoughtest/vivebrush/releases)에서 **arm64** 패키지를 받으세요. 로그인 없이 다운로드할 수 있습니다.
+[GitHub Releases](https://github.com/thoughtest/vibebrush/releases)에서 **arm64** 패키지를 받으세요. 로그인 없이 다운로드할 수 있습니다.
 
-- **`.dmg`**: 열어서 `ViveBrush.app`을 `Applications` 폴더로 드래그한 뒤 실행합니다.
-- **`.app.zip`**: 압축을 풀면 `ViveBrush.app`이 나옵니다. 응용 프로그램 폴더로 옮긴 뒤 실행합니다.
+- **`.dmg`**: 열어서 `VibeBrush.app`을 `Applications` 폴더로 드래그한 뒤 실행합니다.
+- **`.app.zip`**: 압축을 풀면 `VibeBrush.app`이 나옵니다. 응용 프로그램 폴더로 옮긴 뒤 실행합니다.
 - **`SHA256SUMS.txt`**: DMG, APP ZIP, 서명된 업데이트 피드의 SHA-256 체크섬입니다.
 
 대상은 **Apple Silicon (M1 이상), macOS 14 이상**이며 Intel Mac용 바이너리는 포함하지 않습니다. 설치 후에는 Xcode나 Swift가 필요하지 않습니다.
@@ -43,7 +43,7 @@ swift package resolve
 
 업데이트는 공개 저장소의 `updates/appcast.xml`과 공개 릴리즈 파일을 사용하므로 **GitHub 토큰이나 로그인은 필요하지 않습니다**. 업데이트 정보와 ZIP은 Ed25519 서명으로 검증하며, 변조되거나 서명이 없는 파일은 설치하지 않습니다. 이 서명은 Apple 공증과 별개입니다.
 
-v0.2.0 이하 버전 사용자는 업데이트 서명 키 전환으로 인해 v0.2.1을 한 번 직접 설치해야 합니다. 이후 버전부터는 GitHub Actions의 `SPARKLE_PRIVATE_KEY`로 자동 서명되어 앱 안에서 업데이트할 수 있습니다. DMG 안에서 실행 중이라면 앱을 응용 프로그램 폴더로 먼저 옮기세요.
+기존 `ViveBrush`(v0.2.1 이하) 사용자는 앱 이름·번들 식별자·저장소 주소 변경으로 인해 `VibeBrush 0.2.2`를 한 번 직접 설치해야 합니다. 이후 버전부터는 GitHub Actions의 `SPARKLE_PRIVATE_KEY`로 자동 서명되어 앱 안에서 업데이트할 수 있습니다. DMG 안에서 실행 중이라면 앱을 응용 프로그램 폴더로 먼저 옮기세요.
 
 ## 바로 실행
 
@@ -61,10 +61,10 @@ xcode-select --install
 
 화면을 캡처하지 않으므로 **화면 녹화 권한이 필요하지 않습니다**. 판서 중에도 밑의 화면·동영상은 계속 갱신됩니다. 다른 앱을 클릭하거나 조작하려면 판서를 종료해 대기 모드로 전환하세요.
 
-Cursor / Windsurf에서는 폴더를 열고 **Terminal → Run Task → ViveBrush: Run**을 선택하세요. 기본 빌드는 `⇧⌘B`입니다. Swift 확장 프로그램은 코드 편집에 권장되며 터미널 실행에는 필요하지 않습니다.
+Cursor / Windsurf에서는 폴더를 열고 **Terminal → Run Task → VibeBrush: Run**을 선택하세요. 기본 빌드는 `⇧⌘B`입니다. Swift 확장 프로그램은 코드 편집에 권장되며 터미널 실행에는 필요하지 않습니다.
 
 ```sh
-./scripts/build.sh                        # build/ViveBrush.app 생성 (AppIcon.png 있으면 AppIcon.icns 포함)
+./scripts/build.sh                        # build/VibeBrush.app 생성 (AppIcon.png 있으면 AppIcon.icns 포함)
 ./scripts/run.sh release                  # 최적화 빌드 후 실행
 ./scripts/test.sh                         # 드로잉, 업데이터, 앱 수명 주기, 앱캐스트 검증
 ./scripts/package.sh                      # Apple Silicon용 DMG, APP ZIP, 체크섬 생성
@@ -72,11 +72,11 @@ Cursor / Windsurf에서는 폴더를 열고 **Terminal → Run Task → ViveBrus
 ./scripts/verify-release.sh               # 피드 생성 후 공개 키로 서명·체크섬·아이콘·앱 번들 검증
 ```
 
-배포 파일은 `dist/<버전>/`에 생성됩니다. 패키징은 별도 `build/arm64/ViveBrush.app`을 사용하므로 기본 개발 앱이 실행 중이어도 가능합니다. `./scripts/build.sh release arm64`로 arm64 앱 번들만 만들 수도 있습니다. 패키지 버전은 `Resources/Info.plist`의 `CFBundleShortVersionString`을 따릅니다.
+배포 파일은 `dist/<버전>/`에 생성됩니다. 패키징은 별도 `build/arm64/VibeBrush.app`을 사용하므로 기본 개발 앱이 실행 중이어도 가능합니다. `./scripts/build.sh release arm64`로 arm64 앱 번들만 만들 수도 있습니다. 패키지 버전은 `Resources/Info.plist`의 `CFBundleShortVersionString`을 따릅니다.
 
-앱이 종료된 상태라면 `open build/ViveBrush.app --args --annotate`로 실행 직후 판서를 시작할 수도 있습니다.
+앱이 종료된 상태라면 `open build/VibeBrush.app --args --annotate`로 실행 직후 판서를 시작할 수도 있습니다.
 
-업데이트 빌드를 실행하려면 먼저 기존 앱의 연필 메뉴에서 **ViveBrush 종료**를 선택하세요. `open`은 이미 실행 중인 앱을 새 바이너리로 교체하지 않습니다. 로컬 빌드는 ad-hoc 서명이며 배포용 공증은 포함하지 않습니다.
+업데이트 빌드를 실행하려면 먼저 기존 앱의 연필 메뉴에서 **VibeBrush 종료**를 선택하세요. `open`은 이미 실행 중인 앱을 새 바이너리로 교체하지 않습니다. 로컬 빌드는 ad-hoc 서명이며 배포용 공증은 포함하지 않습니다.
 
 ## 조작
 
@@ -98,11 +98,11 @@ Cursor / Windsurf에서는 폴더를 열고 **Terminal → Run Task → ViveBrus
 
 ## 동작과 파일 구성
 
-- [ViveBrushApp.swift](Sources/ViveBrush/ViveBrushApp.swift): `@main` 앱 진입점과 메뉴 막대 UI(`MenuBarExtra`).
-- [AppController.swift](Sources/ViveBrush/AppController.swift): 전역 단축키, 키 입력 처리, 투명 NSWindow, 포커스·Space 전환 복귀 및 모드 전환.
-- [ContentView.swift](Sources/ViveBrush/ContentView.swift): 투명 SwiftUI Canvas, 선·색상 상태, 안전 영역 기반 도구 모음.
-- [AppUpdater.swift](Sources/ViveBrush/AppUpdater.swift): 업데이트 창과 Sparkle 연결. 토큰을 읽거나 저장하지 않습니다.
-- [LoginItemManager.swift](Sources/ViveBrush/LoginItemManager.swift): `SMAppService.mainApp` 기반 로그인 시 자동 시작 토글, 시스템 설정 허용 안내 및 업데이트 후 상태 복원.
+- [VibeBrushApp.swift](Sources/VibeBrush/VibeBrushApp.swift): `@main` 앱 진입점과 메뉴 막대 UI(`MenuBarExtra`).
+- [AppController.swift](Sources/VibeBrush/AppController.swift): 전역 단축키, 키 입력 처리, 투명 NSWindow, 포커스·Space 전환 복귀 및 모드 전환.
+- [ContentView.swift](Sources/VibeBrush/ContentView.swift): 투명 SwiftUI Canvas, 선·색상 상태, 안전 영역 기반 도구 모음.
+- [AppUpdater.swift](Sources/VibeBrush/AppUpdater.swift): 업데이트 창과 Sparkle 연결. 토큰을 읽거나 저장하지 않습니다.
+- [LoginItemManager.swift](Sources/VibeBrush/LoginItemManager.swift): `SMAppService.mainApp` 기반 로그인 시 자동 시작 토글, 시스템 설정 허용 안내 및 업데이트 후 상태 복원.
 - [Info.plist](Resources/Info.plist): 앱 번들 식별자, 최소 OS, 아이콘, `LSUIElement` 설정.
 - [AppIcon.png](Resources/AppIcon.png): 빌드 시 `AppIcon.icns`로 변환되는 1024×1024 앱 아이콘 원본.
 - [scripts](scripts): Swift Package를 빌드·테스트하고 실행 가능한 `.app` 및 릴리즈 패키지로 포장·검증하는 스크립트.
@@ -115,12 +115,12 @@ Cursor / Windsurf에서는 폴더를 열고 **Terminal → Run Task → ViveBrus
 
 `Package.swift`를 Xcode로 열 수 있습니다. 메뉴 막대 앱으로 실행하려면 위 스크립트로 생성한 `.app`을 사용하세요.
 
-새 macOS App 프로젝트에 `Sources/ViveBrush`의 Swift 파일을 넣는 경우 다음을 설정하세요.
+새 macOS App 프로젝트에 `Sources/VibeBrush`의 Swift 파일을 넣는 경우 다음을 설정하세요.
 
 1. Deployment Target: **macOS 14.0 이상**.
 2. Signing & Capabilities: **App Sandbox 제거 / 비활성화**. 스크립트 빌드는 Sandbox를 사용하지 않습니다.
 3. Info: **Application is agent (UIElement) = YES** (`LSUIElement`). Dock 아이콘 없이 메뉴 막대에서 실행됩니다.
-4. 기존 자동 생성 `@main App` 파일은 제거하고, Bundle Identifier를 **com.vivebrush.app**으로 유지하세요.
+4. 기존 자동 생성 `@main App` 파일은 제거하고, Bundle Identifier를 **com.vibebrush.app**으로 유지하세요.
 5. 화면 녹화 권한은 필요하지 않습니다. 전역 토글은 Carbon `RegisterEventHotKey`로 처리하므로 별도의 접근성 권한도 요구하지 않습니다.
 6. Sparkle 2.10.1 패키지를 추가하고 프레임워크를 Embed & Sign으로 포함하세요. 제공된 `Info.plist`의 `SUFeedURL`, `SUPublicEDKey`, 서명 검증 설정도 유지하세요. 저장소의 빌드 스크립트는 프레임워크 복사와 앱 서명을 처리합니다.
 
@@ -128,14 +128,14 @@ Cursor / Windsurf에서는 폴더를 열고 **Terminal → Run Task → ViveBrus
 
 ### 로컬 Mac 수동 배포
 
-1. `Resources/Info.plist`의 표시 버전과 빌드 번호를 모두 올리고, `RELEASE_NOTES.md` 상단에 `# ViveBrush <버전>` 섹션을 작성합니다. 빌드 번호는 항상 증가해야 합니다.
+1. `Resources/Info.plist`의 표시 버전과 빌드 번호를 모두 올리고, `RELEASE_NOTES.md` 상단에 `# VibeBrush <버전>` 섹션을 작성합니다. 빌드 번호는 항상 증가해야 합니다.
 2. `./scripts/package.sh`로 arm64 앱과 패키지를 생성합니다.
-3. `./scripts/create-appcast.sh 'https://github.com/thoughtest/vivebrush/releases/download/v<버전>/ViveBrush-<버전>-arm64.app.zip'`로 ZIP과 업데이트 피드에 서명합니다. 결과는 `dist/<버전>/appcast.xml`입니다. `<description>`은 `RELEASE_NOTES.md`의 해당 버전 섹션에서 자동으로 읽으며(`--notes` 또는 `VIVEBRUSH_RELEASE_NOTES`로 재정의 가능), 로컬 키체인(`com.vivebrush.app.updates`) 또는 헤드리스 `SPARKLE_ED_KEY_FILE` / `SPARKLE_PRIVATE_KEY` 서명을 지원합니다.
+3. `./scripts/create-appcast.sh 'https://github.com/thoughtest/vibebrush/releases/download/v<버전>/VibeBrush-<버전>-arm64.app.zip'`로 ZIP과 업데이트 피드에 서명합니다. 결과는 `dist/<버전>/appcast.xml`입니다. `<description>`은 `RELEASE_NOTES.md`의 해당 버전 섹션에서 자동으로 읽으며(`--notes` 또는 `VIBEBRUSH_RELEASE_NOTES`로 재정의 가능), 로컬 키체인(`com.vibebrush.app.updates`) 또는 헤드리스 `SPARKLE_ED_KEY_FILE` / `SPARKLE_PRIVATE_KEY` 서명을 지원합니다.
 4. `./scripts/verify-release.sh`로 실제 ZIP 내부의 버전·공개 키·`AppIcon.icns`, ZIP/피드 서명, 3개 항목 체크섬, arm64 앱 코드 서명을 검증합니다. 개인 키나 키체인 접근 없이 실행됩니다. 소스 설정과 패키지가 다르면 피드 생성과 검증 모두 중단하므로 먼저 다시 패키징하세요.
 5. 해당 버전의 태그와 GitHub 릴리즈를 만들고 DMG, APP ZIP, `appcast.xml`, `SHA256SUMS.txt`를 업로드합니다.
 6. 게시한 파일을 검증한 뒤 서명된 `appcast.xml`을 `updates/appcast.xml`로 그대로 복사하여 main에 커밋·push합니다. 서명 후 XML 내용을 편집하면 서명이 무효화됩니다.
 
-업데이트 서명 개인 키는 개인 배포 담당 Mac 키체인의 `com.vivebrush.app.updates` 계정으로 보관합니다. 저장소와 앱에는 공개 키만 포함합니다. 배포가 시작된 뒤에는 개인 키를 잃으면 기존 설치본에 대한 업데이트 서명을 만들 수 없으므로 안전하게 백업해야 합니다. 배포 이후 다른 Mac으로 옮길 때는 새 키로 교체하지 말고 원래 키를 Sparkle 도구로 가져오세요. 자세한 절차는 [Sparkle 배포 문서](https://sparkle-project.org/documentation/publishing/)를 참고하세요.
+업데이트 서명 개인 키는 개인 배포 담당 Mac 키체인의 `com.vibebrush.app.updates` 계정으로 보관합니다. 저장소와 앱에는 공개 키만 포함합니다. 배포가 시작된 뒤에는 개인 키를 잃으면 기존 설치본에 대한 업데이트 서명을 만들 수 없으므로 안전하게 백업해야 합니다. 배포 이후 다른 Mac으로 옮길 때는 새 키로 교체하지 말고 원래 키를 Sparkle 도구로 가져오세요. 자세한 절차는 [Sparkle 배포 문서](https://sparkle-project.org/documentation/publishing/)를 참고하세요.
 
 배포 파일에 서명할 때는 macOS가 `sign_update`의 키체인 접근을 요청할 수 있습니다. 배포 담당자가 Mac 로그인 암호를 해당 시스템 창에 직접 입력해 허용합니다. 앱을 설치하거나 업데이트하는 사용자에게는 이 서명 개인 키와 키체인 암호가 필요하지 않습니다.
 
@@ -149,7 +149,7 @@ Cursor / Windsurf에서는 폴더를 열고 **Terminal → Run Task → ViveBrus
 GitHub Actions에서 서명된 릴리즈 자동화를 사용하려면 기존 배포 담당 Mac에서 개인 키를 내보내 GitHub Repository Secrets의 `SPARKLE_PRIVATE_KEY`에 등록한 뒤 임시 파일을 즉시 삭제하세요. (`SPARKLE_PRIVATE_KEY`를 설정하지 않아도 CI와 Draft 패키징 검증은 정상 동작합니다.)
 
 ```sh
-./.build/artifacts/sparkle/Sparkle/bin/generate_keys --account com.vivebrush.app.updates -x /tmp/sparkle_private.key
+./.build/artifacts/sparkle/Sparkle/bin/generate_keys --account com.vibebrush.app.updates -x /tmp/sparkle_private.key
 # /tmp/sparkle_private.key 내용을 GitHub Secret(SPARKLE_PRIVATE_KEY)에 저장한 뒤 즉시 삭제
 rm -f /tmp/sparkle_private.key
 ```
@@ -164,7 +164,7 @@ rm -f /tmp/sparkle_private.key
 - `LoginItemChecks`: 번들 경로 검증, 로그인 항목 등록/해제 상태 전이, 승인·오류 처리 및 Sparkle 업데이트 후 복원 검사 (`Tests/LoginItemChecks.swift`)
 - `Tests/AppcastChecks.py`: `RELEASE_NOTES.md` 버전별 노트 추출, 오래된 패키지 메타데이터·잘못된 URL·누락된 키/노트 차단 및 헤드리스 서명 경로 회귀 검사
 
-개인 Mac에서 실제 서명 키와 로컬 HTTP 피드로 최신 버전 안내, 변조된 피드 차단, 설치 연기 후 재시도, **0.1.99 / 빌드 2 → 0.2.0 / 빌드 4 다운로드·설치·재시작**을 확인했습니다. 로컬 HTTP 피드 지정은 Debug 빌드의 `VIVEBRUSH_TEST_FEED` 환경 변수로만 허용하며 Release 빌드는 HTTPS 피드를 사용합니다. 테스트용 앱과 피드는 `build/`에만 생성하고 배포하지 않습니다.
+개인 Mac에서 실제 서명 키와 로컬 HTTP 피드로 최신 버전 안내, 변조된 피드 차단, 설치 연기 후 재시도, **0.1.99 / 빌드 2 → 0.2.0 / 빌드 4 다운로드·설치·재시작**을 확인했습니다. 로컬 HTTP 피드 지정은 Debug 빌드의 `VIBEBRUSH_TEST_FEED` 환경 변수로만 허용하며 Release 빌드는 HTTPS 피드를 사용합니다. 테스트용 앱과 피드는 `build/`에만 생성하고 배포하지 않습니다.
 
 `./scripts/verify-release.sh`는 두 가지 검증 모드를 제공합니다.
 

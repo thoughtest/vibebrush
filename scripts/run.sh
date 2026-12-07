@@ -2,4 +2,4 @@
 set -euo pipefail
 project_dir="$(cd "$(dirname "$0")/.." && pwd)"
 "$project_dir/scripts/build.sh" "${1:-debug}"
-open "$project_dir/build/ViveBrush.app"
+open "$project_dir/build/VibeBrush.app"
