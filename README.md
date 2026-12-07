@@ -4,7 +4,7 @@
 
 ## 개발 및 서명 상태
 
-현재 버전은 **v0.2.1 / 빌드 5**입니다. 소스와 릴리즈는 공개 저장소에서 제공하며, 업데이트 확인에 GitHub 로그인이 필요하지 않습니다. 앱 내 업데이트 확인·다운로드·설치·재시작과 수동 색 선택, 안전 영역 기반 도구 모음 및 포커스·Space 전환 시 판서 안전 종료를 지원합니다. 변경 사항은 [릴리즈 노트](RELEASE_NOTES.md)를 확인하세요.
+현재 버전은 **v0.2.1 / 빌드 6**입니다. 소스와 릴리즈는 공개 저장소에서 제공하며, 업데이트 확인에 GitHub 로그인이 필요하지 않습니다. 앱 내 업데이트 확인·다운로드·설치·재시작, 로그인 시 자동 시작, 수동 색 선택, 안전 영역 기반 도구 모음 및 포커스·Space 전환 시 판서 안전 종료를 지원합니다. 변경 사항은 [릴리즈 노트](RELEASE_NOTES.md)를 확인하세요.
 
 이 프로젝트는 개인 Mac에서 다음 두 종류의 서명을 사용합니다.
 
@@ -43,7 +43,7 @@ swift package resolve
 
 업데이트는 공개 저장소의 `updates/appcast.xml`과 공개 릴리즈 파일을 사용하므로 **GitHub 토큰이나 로그인은 필요하지 않습니다**. 업데이트 정보와 ZIP은 Ed25519 서명으로 검증하며, 변조되거나 서명이 없는 파일은 설치하지 않습니다. 이 서명은 Apple 공증과 별개입니다.
 
-v0.1.0에는 업데이트 기능이 없으므로 업데이트 기능이 포함된 다음 배포본을 한 번 직접 설치해야 합니다. 이후 버전부터 앱 안에서 업데이트할 수 있습니다. DMG 안에서 실행 중이라면 앱을 응용 프로그램 폴더로 먼저 옮기세요.
+v0.2.0 이하 버전 사용자는 업데이트 서명 키 전환으로 인해 v0.2.1을 한 번 직접 설치해야 합니다. 이후 버전부터는 GitHub Actions의 `SPARKLE_PRIVATE_KEY`로 자동 서명되어 앱 안에서 업데이트할 수 있습니다. DMG 안에서 실행 중이라면 앱을 응용 프로그램 폴더로 먼저 옮기세요.
 
 ## 바로 실행
 
@@ -102,6 +102,7 @@ Cursor / Windsurf에서는 폴더를 열고 **Terminal → Run Task → ViveBrus
 - [AppController.swift](Sources/ViveBrush/AppController.swift): 전역 단축키, 키 입력 처리, 투명 NSWindow, 포커스·Space 전환 복귀 및 모드 전환.
 - [ContentView.swift](Sources/ViveBrush/ContentView.swift): 투명 SwiftUI Canvas, 선·색상 상태, 안전 영역 기반 도구 모음.
 - [AppUpdater.swift](Sources/ViveBrush/AppUpdater.swift): 업데이트 창과 Sparkle 연결. 토큰을 읽거나 저장하지 않습니다.
+- [LoginItemManager.swift](Sources/ViveBrush/LoginItemManager.swift): `SMAppService.mainApp` 기반 로그인 시 자동 시작 토글, 시스템 설정 허용 안내 및 업데이트 후 상태 복원.
 - [Info.plist](Resources/Info.plist): 앱 번들 식별자, 최소 OS, 아이콘, `LSUIElement` 설정.
 - [AppIcon.png](Resources/AppIcon.png): 빌드 시 `AppIcon.icns`로 변환되는 1024×1024 앱 아이콘 원본.
 - [scripts](scripts): Swift Package를 빌드·테스트하고 실행 가능한 `.app` 및 릴리즈 패키지로 포장·검증하는 스크립트.
@@ -155,11 +156,12 @@ rm -f /tmp/sparkle_private.key
 
 ## 검증
 
-`./scripts/test.sh`는 다음 네 가지 검사를 순서대로 실행합니다.
+`./scripts/test.sh`는 다음 다섯 가지 검사를 순서대로 실행합니다.
 
 - `DrawingStateChecks`: 드로잉·색 선택·투명 배경 8개 검사 (`Tests/DrawingStateChecks.swift`)
 - `AppUpdaterChecks`: Debug/Release 양쪽의 업데이트 피드 URL·설정 검증 및 오류 메시지 검사 (`Tests/AppUpdaterChecks.swift`)
 - `AppLifecycleChecks`: 안전 영역 도구 모음 상단 여백, 단축키 액션, 대기 모드 전환 수명 주기 검사 (`Tests/AppLifecycleChecks.swift`)
+- `LoginItemChecks`: 번들 경로 검증, 로그인 항목 등록/해제 상태 전이, 승인·오류 처리 및 Sparkle 업데이트 후 복원 검사 (`Tests/LoginItemChecks.swift`)
 - `Tests/AppcastChecks.py`: `RELEASE_NOTES.md` 버전별 노트 추출, 오래된 패키지 메타데이터·잘못된 URL·누락된 키/노트 차단 및 헤드리스 서명 경로 회귀 검사
 
 개인 Mac에서 실제 서명 키와 로컬 HTTP 피드로 최신 버전 안내, 변조된 피드 차단, 설치 연기 후 재시도, **0.1.99 / 빌드 2 → 0.2.0 / 빌드 4 다운로드·설치·재시작**을 확인했습니다. 로컬 HTTP 피드 지정은 Debug 빌드의 `VIVEBRUSH_TEST_FEED` 환경 변수로만 허용하며 Release 빌드는 HTTPS 피드를 사용합니다. 테스트용 앱과 피드는 `build/`에만 생성하고 배포하지 않습니다.

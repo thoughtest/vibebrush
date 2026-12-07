@@ -12,6 +12,10 @@ struct ViveBrushApp: App {
             Text("전역 단축키: \(appDelegate.hotKeyLabel)")
             Divider()
             ColorRotationToggle(drawing: appDelegate.drawing)
+            LoginItemToggle(
+                loginItem: appDelegate.loginItem,
+                onBeforeAction: { appDelegate.returnToStandby() }
+            )
             Divider()
             Button("업데이트 확인…") {
                 appDelegate.returnToStandby()

@@ -22,7 +22,12 @@ done
 swiftc -parse-as-library -target "$(uname -m)-apple-macosx14.0" \
     -F "$framework_dir" -framework Sparkle -Xlinker -rpath -Xlinker "$framework_dir" \
     Sources/ViveBrush/AppController.swift Sources/ViveBrush/ContentView.swift \
-    Sources/ViveBrush/AppUpdater.swift Tests/AppLifecycleChecks.swift \
+    Sources/ViveBrush/AppUpdater.swift Sources/ViveBrush/LoginItemManager.swift \
+    Tests/AppLifecycleChecks.swift \
     -o "$test_dir/AppLifecycleChecks"
 "$test_dir/AppLifecycleChecks"
+swiftc -parse-as-library -target "$(uname -m)-apple-macosx14.0" \
+    Sources/ViveBrush/LoginItemManager.swift Tests/LoginItemChecks.swift \
+    -o "$test_dir/LoginItemChecks"
+"$test_dir/LoginItemChecks"
 python3 Tests/AppcastChecks.py

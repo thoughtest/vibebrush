@@ -19,7 +19,7 @@
     <key>CFBundleShortVersionString</key>
     <string>0.2.1</string>
     <key>CFBundleVersion</key>
-    <string>5</string>
+    <string>6</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>LSUIElement</key>
@@ -31,7 +31,7 @@
     <key>SUFeedURL</key>
     <string>https://raw.githubusercontent.com/thoughtest/vivebrush/main/updates/appcast.xml</string>
     <key>SUPublicEDKey</key>
-    <string>4CMw9IRzycAyMAjmrXXKI6e0inpv1yiMdTplul/lWa8=</string>
+    <string>mLSbBliltAKT5YWcSLjWZLwkgH0DxFCbfsjYEn8Vw8Q=</string>
     <key>SUEnableAutomaticChecks</key>
     <false/>
     <key>SUAutomaticallyUpdate</key>
