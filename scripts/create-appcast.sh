@@ -89,7 +89,7 @@ if [[ "$print_notes" -eq 0 && -z "$key_file" && -n "${SPARKLE_PRIVATE_KEY:-}" ]]
     cleaned_key="${cleaned_key#"${cleaned_key%%[![:space:]]*}"}"
     cleaned_key="${cleaned_key%"${cleaned_key##*[![:space:]]}"}"
     if [[ -n "$cleaned_key" ]]; then
-        temp_key_file="$(mktemp "${TMPDIR:-/tmp}/vivebrush-ed-key.XXXXXX")"
+        temp_key_file="$(mktemp "${TMPDIR:-/tmp}/vibebrush-ed-key.XXXXXX")"
         chmod 600 "$temp_key_file"
         printf '%s\n' "$cleaned_key" > "$temp_key_file"
         key_file="$temp_key_file"
@@ -116,8 +116,8 @@ import zipfile
 def extract_release_notes(notes_path: Path, version: str) -> str:
     if not notes_path.is_file():
         raise SystemExit(f'Missing {notes_path}.')
-    heading = f'# ViveBrush {version}'
-    heading_pattern = re.compile(rf'^#\s+ViveBrush\s+{re.escape(version)}$')
+    heading = f'# VibeBrush {version}'
+    heading_pattern = re.compile(rf'^#\s+VibeBrush\s+{re.escape(version)}$')
     in_section = False
     bullets: list[str] = []
     collecting_continuation = False
@@ -154,7 +154,7 @@ def resolve_description(version: str, has_notes_arg: bool, notes_arg: str) -> st
         if not text:
             raise SystemExit('--notes must not be empty.')
         return text
-    env_notes = os.environ.get('VIVEBRUSH_RELEASE_NOTES', '').strip()
+    env_notes = os.environ.get('VIBEBRUSH_RELEASE_NOTES', '').strip()
     if env_notes:
         return env_notes
     return extract_release_notes(Path('RELEASE_NOTES.md'), version)
@@ -168,7 +168,7 @@ def verify_feed_signature(verifier: Path, public_key: str, feed_path: Path) -> N
     fields = dict(line.split(':', 1) for line in block.split(b'-->', 1)[0].decode().splitlines() if ':' in line)
     if int(fields.get('length', '-1')) != len(content):
         raise SystemExit('Signed appcast length mismatch.')
-    with tempfile.NamedTemporaryFile(prefix='vivebrush-feed-', suffix='.xml') as content_file:
+    with tempfile.NamedTemporaryFile(prefix='vibebrush-feed-', suffix='.xml') as content_file:
         content_file.write(content)
         content_file.flush()
         subprocess.run([str(verifier), public_key, content_file.name, fields['edSignature'].strip()], check=True)
@@ -196,11 +196,11 @@ if not info.get('SUPublicEDKey'):
     raise SystemExit('No update key is configured. On your personal Mac, run scripts/setup-update-key.sh --personal-mac first.')
 
 directory = Path('dist') / version
-archive = directory / f'ViveBrush-{version}-arm64.app.zip'
+archive = directory / f'VibeBrush-{version}-arm64.app.zip'
 if not archive.is_file():
     raise SystemExit('No packaged app ZIP found. Run scripts/package.sh first.')
 with zipfile.ZipFile(archive) as package:
-    packaged_info = plistlib.loads(package.read('ViveBrush.app/Contents/Info.plist'))
+    packaged_info = plistlib.loads(package.read('VibeBrush.app/Contents/Info.plist'))
 for key in (
     'CFBundleIdentifier',
     'CFBundleShortVersionString',
@@ -216,7 +216,7 @@ for key in (
         raise SystemExit(f'The packaged app has a different {key}. Run scripts/package.sh again before signing.')
 if url.path.rsplit('/', 1)[-1] != archive.name:
     raise SystemExit(f'The download URL must end with {archive.name}.')
-dmg = directory / f'ViveBrush-{version}-arm64.dmg'
+dmg = directory / f'VibeBrush-{version}-arm64.dmg'
 if not dmg.is_file():
     raise SystemExit('No packaged DMG found. Run scripts/package.sh first.')
 if key_file:
@@ -226,11 +226,11 @@ if key_file:
 
 tools = Path('.build/artifacts/sparkle/Sparkle/bin')
 sign_update = str(tools / 'sign_update')
-account = 'com.vivebrush.app.updates'
+account = 'com.vibebrush.app.updates'
 public_key = info['SUPublicEDKey']
 feed = directory / 'appcast.xml'
 
-with tempfile.TemporaryDirectory(prefix='vivebrush-sign-') as temporary:
+with tempfile.TemporaryDirectory(prefix='vibebrush-sign-') as temporary:
     verifier: Path | None = None
     if key_file:
         verifier = Path(temporary) / 'verify-signature'
@@ -254,9 +254,9 @@ with tempfile.TemporaryDirectory(prefix='vivebrush-sign-') as temporary:
     ET.register_namespace('sparkle', sparkle)
     root = ET.Element('rss', version='2.0')
     channel = ET.SubElement(root, 'channel')
-    ET.SubElement(channel, 'title').text = 'ViveBrush Updates'
+    ET.SubElement(channel, 'title').text = 'VibeBrush Updates'
     item = ET.SubElement(channel, 'item')
-    ET.SubElement(item, 'title').text = f'ViveBrush {version}'
+    ET.SubElement(item, 'title').text = f'VibeBrush {version}'
     ET.SubElement(item, 'pubDate').text = format_datetime(datetime.now(timezone.utc), usegmt=True)
     minimum = info['LSMinimumSystemVersion'].split('.')
     ET.SubElement(item, f'{{{sparkle}}}minimumSystemVersion').text = '.'.join(minimum + ['0'] * (3 - len(minimum)))

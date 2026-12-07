@@ -25,7 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     private var hotKey: EventHotKeyRef?
     private var hotKeyHandler: EventHandlerRef?
     private var previousApplication: NSRunningApplication?
-    private let logger = Logger(subsystem: "com.vivebrush.app", category: "Lifecycle")
+    private let logger = Logger(subsystem: "com.vibebrush.app", category: "Lifecycle")
 
     static func keyAction(keyCode: Int, modifiers: NSEvent.ModifierFlags) -> AnnotationKeyAction? {
         let normalizedModifiers = modifiers.intersection(.deviceIndependentFlagsMask)
@@ -150,7 +150,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
                 backing: .buffered, defer: false
             )
             window.isReleasedWhenClosed = false
-            window.title = "ViveBrush — 판서"
+            window.title = "VibeBrush — 판서"
             window.backgroundColor = .clear
             window.isOpaque = false
             window.hasShadow = false

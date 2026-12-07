@@ -62,8 +62,8 @@ target_dir = sys.argv[2]
 info = plistlib.loads(Path('Resources/Info.plist').read_bytes())
 version = info['CFBundleShortVersionString']
 directory = Path(target_dir or f'dist/{version}')
-archive = directory / f'ViveBrush-{version}-arm64.app.zip'
-dmg = directory / f'ViveBrush-{version}-arm64.dmg'
+archive = directory / f'VibeBrush-{version}-arm64.app.zip'
+dmg = directory / f'VibeBrush-{version}-arm64.dmg'
 sums_file = directory / 'SHA256SUMS.txt'
 require(dmg.is_file(), f'Missing packaged DMG: {dmg}')
 require(archive.is_file(), f'Missing packaged app ZIP: {archive}')
@@ -93,12 +93,12 @@ for line in lines:
 with zipfile.ZipFile(archive) as package:
     namelist = package.namelist()
     require(len(namelist) == len(set(namelist)), 'Duplicate entries in app ZIP.')
-    require('ViveBrush.app/Contents/Info.plist' in namelist, 'Packaged app is missing Info.plist.')
+    require('VibeBrush.app/Contents/Info.plist' in namelist, 'Packaged app is missing Info.plist.')
     if Path('Resources/AppIcon.png').is_file():
-        icon_entry = 'ViveBrush.app/Contents/Resources/AppIcon.icns'
+        icon_entry = 'VibeBrush.app/Contents/Resources/AppIcon.icns'
         require(icon_entry in namelist, 'Packaged app is missing AppIcon.icns.')
         require(package.getinfo(icon_entry).file_size > 0, 'Packaged AppIcon.icns is empty.')
-    packaged = plistlib.loads(package.read('ViveBrush.app/Contents/Info.plist'))
+    packaged = plistlib.loads(package.read('VibeBrush.app/Contents/Info.plist'))
 
 for key in (
     'CFBundleIdentifier',
@@ -145,7 +145,7 @@ if not package_only:
     require(url.path.rsplit('/', 1)[-1] == archive.name, 'Download URL filename mismatch.')
     require(int(enclosure.attrib['length']) == archive.stat().st_size, 'Archive length mismatch.')
 
-with tempfile.TemporaryDirectory(prefix='vivebrush-verify-') as temporary:
+with tempfile.TemporaryDirectory(prefix='vibebrush-verify-') as temporary:
     temporary = Path(temporary)
     if not package_only:
         verifier = temporary / 'verify-signature'
@@ -155,13 +155,13 @@ with tempfile.TemporaryDirectory(prefix='vivebrush-verify-') as temporary:
         subprocess.run([str(verifier), public_key, str(signed_content), fields['edSignature'].strip()], check=True)
         subprocess.run([str(verifier), public_key, str(archive), enclosure.attrib[sparkle + 'edSignature']], check=True)
     subprocess.run(['ditto', '-x', '-k', str(archive), str(temporary)], check=True)
-    app = temporary / 'ViveBrush.app'
+    app = temporary / 'VibeBrush.app'
     subprocess.run(['codesign', '--verify', '--deep', '--strict', str(app)], check=True)
-    architecture = subprocess.check_output(['lipo', '-archs', str(app / 'Contents/MacOS/ViveBrush')], text=True).strip()
+    architecture = subprocess.check_output(['lipo', '-archs', str(app / 'Contents/MacOS/VibeBrush')], text=True).strip()
     require(architecture == 'arm64', 'Expected an arm64-only executable.')
 
 if package_only:
-    print(f'PASS: ViveBrush {version} ({packaged["CFBundleVersion"]}) — package-only checksums, metadata, bundle signature, arm64')
+    print(f'PASS: VibeBrush {version} ({packaged["CFBundleVersion"]}) — package-only checksums, metadata, bundle signature, arm64')
 else:
-    print(f'PASS: ViveBrush {version} ({packaged["CFBundleVersion"]}) — checksums, public-key feed/ZIP signatures, bundle signature, arm64')
+    print(f'PASS: VibeBrush {version} ({packaged["CFBundleVersion"]}) — checksums, public-key feed/ZIP signatures, bundle signature, arm64')
 PY

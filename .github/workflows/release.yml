@@ -74,7 +74,7 @@ jobs:
           import sys
 
           version, out_file = sys.argv[1], Path(sys.argv[2])
-          heading_re = re.compile(rf'^#\s+ViveBrush\s+{re.escape(version)}$')
+          heading_re = re.compile(rf'^#\s+VibeBrush\s+{re.escape(version)}$')
           lines = Path('RELEASE_NOTES.md').read_text(encoding='utf-8').splitlines()
           in_section = False
           section = []
@@ -88,10 +88,10 @@ jobs:
                   break
               section.append(line)
           if not in_section:
-              raise SystemExit(f"RELEASE_NOTES.md is missing section '# ViveBrush {version}'.")
+              raise SystemExit(f"RELEASE_NOTES.md is missing section '# VibeBrush {version}'.")
           body = '\n'.join(section).strip()
           if not body:
-              raise SystemExit(f"RELEASE_NOTES.md section '# ViveBrush {version}' is empty.")
+              raise SystemExit(f"RELEASE_NOTES.md section '# VibeBrush {version}' is empty.")
           out_file.write_text(body + '\n', encoding='utf-8')
           PY
           ./scripts/create-appcast.sh --print-notes > /dev/null
@@ -140,7 +140,7 @@ jobs:
           VERSION: ${{ steps.meta.outputs.version }}
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          download_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/ViveBrush-${VERSION}-arm64.app.zip"
+          download_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/VibeBrush-${VERSION}-arm64.app.zip"
           ./scripts/create-appcast.sh "$download_url"
           ./scripts/verify-release.sh
 
@@ -152,7 +152,7 @@ jobs:
         if: steps.meta.outputs.is_verify_only == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: vivebrush-verify-${{ steps.meta.outputs.tag }}-${{ github.run_id }}
+          name: vibebrush-verify-${{ steps.meta.outputs.tag }}-${{ github.run_id }}
           path: dist/*
           if-no-files-found: error
 
@@ -164,7 +164,7 @@ jobs:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
           {
-            echo "## ViveBrush ${TAG} (verify-only)"
+            echo "## VibeBrush ${TAG} (verify-only)"
             echo ""
             if [[ "$HAS_KEY" == "true" ]]; then
               echo "- Signed appcast generated and verified via \`./scripts/verify-release.sh\`."
@@ -187,15 +187,15 @@ jobs:
           > **Unsigned Draft Release**: \`SPARKLE_PRIVATE_KEY\` GitHub Secret is not configured, so \`appcast.xml\` was not signed and this release has been kept as a **Draft**. Unsigned releases are never published as Latest and never modify \`updates/appcast.xml\`.
 
           ### How to enable signed CI releases
-          1. On the release Mac holding the \`com.vivebrush.app.updates\` Keychain key, export the Ed25519 private key:
+          1. On the release Mac holding the \`com.vibebrush.app.updates\` Keychain key, export the Ed25519 private key:
              \`\`\`sh
-             ./.build/artifacts/sparkle/Sparkle/bin/generate_keys --account com.vivebrush.app.updates -x /tmp/sparkle_private.key
+             ./.build/artifacts/sparkle/Sparkle/bin/generate_keys --account com.vibebrush.app.updates -x /tmp/sparkle_private.key
              \`\`\`
           2. Add the contents of \`/tmp/sparkle_private.key\` as the \`SPARKLE_PRIVATE_KEY\` repository secret, then immediately delete \`/tmp/sparkle_private.key\`:
              \`\`\`sh
              rm -f /tmp/sparkle_private.key
              \`\`\`
-          3. Re-run this workflow (or sign locally with \`./scripts/package.sh && ./scripts/create-appcast.sh https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/ViveBrush-${VERSION}-arm64.app.zip && ./scripts/verify-release.sh\`).
+          3. Re-run this workflow (or sign locally with \`./scripts/package.sh && ./scripts/create-appcast.sh https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/VibeBrush-${VERSION}-arm64.app.zip && ./scripts/verify-release.sh\`).
 
           ---
 
@@ -213,11 +213,11 @@ jobs:
           NOTES_FILE: ${{ steps.meta.outputs.notes_file }}
         run: |
           if [[ "$HAS_KEY" == "true" ]]; then
-            release_title="ViveBrush ${VERSION}"
+            release_title="VibeBrush ${VERSION}"
             release_notes_file="${NOTES_FILE}"
             assets=(
-              "dist/${VERSION}/ViveBrush-${VERSION}-arm64.dmg"
-              "dist/${VERSION}/ViveBrush-${VERSION}-arm64.app.zip"
+              "dist/${VERSION}/VibeBrush-${VERSION}-arm64.dmg"
+              "dist/${VERSION}/VibeBrush-${VERSION}-arm64.app.zip"
               "dist/${VERSION}/appcast.xml"
               "dist/${VERSION}/SHA256SUMS.txt"
             )
@@ -228,11 +228,11 @@ jobs:
             fi
           else
             # Never publish an unsigned release as Latest and never attach appcast.xml.
-            release_title="ViveBrush ${VERSION} (Draft - Unsigned)"
+            release_title="VibeBrush ${VERSION} (Draft - Unsigned)"
             release_notes_file="${RUNNER_TEMP}/unsigned-draft-notes.md"
             assets=(
-              "dist/${VERSION}/ViveBrush-${VERSION}-arm64.dmg"
-              "dist/${VERSION}/ViveBrush-${VERSION}-arm64.app.zip"
+              "dist/${VERSION}/VibeBrush-${VERSION}-arm64.dmg"
+              "dist/${VERSION}/VibeBrush-${VERSION}-arm64.app.zip"
               "dist/${VERSION}/SHA256SUMS.txt"
             )
             draft_flag="--draft"
@@ -293,7 +293,7 @@ jobs:
 
           release_url="$(gh release view "$TAG" --json url --jq '.url')"
           {
-            echo "## ViveBrush ${TAG} Release"
+            echo "## VibeBrush ${TAG} Release"
             echo ""
             if [[ "$HAS_KEY" == "true" && "$IS_PUBLISH" == "true" ]]; then
               echo "- **Status**: Published (signed with Sparkle Ed25519)"
@@ -301,7 +301,7 @@ jobs:
               echo "- **Status**: Draft (signed with Sparkle Ed25519)"
             else
               echo "- **Status**: Draft (unsigned — \`SPARKLE_PRIVATE_KEY\` secret is absent)"
-              echo "- **Next steps**: Export your Keychain key via \`./.build/artifacts/sparkle/Sparkle/bin/generate_keys --account com.vivebrush.app.updates -x /tmp/sparkle_private.key\`, store it in \`SPARKLE_PRIVATE_KEY\` (and delete \`/tmp/sparkle_private.key\`), or sign locally with \`./scripts/create-appcast.sh\`."
+              echo "- **Next steps**: Export your Keychain key via \`./.build/artifacts/sparkle/Sparkle/bin/generate_keys --account com.vibebrush.app.updates -x /tmp/sparkle_private.key\`, store it in \`SPARKLE_PRIVATE_KEY\` (and delete \`/tmp/sparkle_private.key\`), or sign locally with \`./scripts/create-appcast.sh\`."
             fi
             echo "- **Release**: ${release_url}"
           } >> "$GITHUB_STEP_SUMMARY"

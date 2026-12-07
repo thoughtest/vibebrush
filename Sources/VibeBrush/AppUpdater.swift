@@ -28,7 +28,7 @@ final class AppUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
                 contentRect: NSRect(x: 0, y: 0, width: 480, height: 310),
                 styleMask: [.titled, .closable], backing: .buffered, defer: false
             )
-            window.title = "ViveBrush 업데이트"
+            window.title = "VibeBrush 업데이트"
             window.isReleasedWhenClosed = false
             let hostingView = NSHostingView(rootView: UpdateSettingsView(updater: self))
             hostingView.sizingOptions = []
@@ -80,7 +80,7 @@ final class AppUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
             return "업데이트 서버 주소가 설정되지 않았습니다. 릴리즈 페이지를 확인하세요."
         }
         guard !bundlePath.hasPrefix("/Volumes/") else {
-            return "먼저 ViveBrush.app을 응용 프로그램 폴더로 옮겨 실행하세요."
+            return "먼저 VibeBrush.app을 응용 프로그램 폴더로 옮겨 실행하세요."
         }
         return nil
     }
@@ -99,7 +99,7 @@ final class AppUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
 
     func feedURLString(for updater: SPUUpdater) -> String? {
         #if DEBUG
-        if let address = ProcessInfo.processInfo.environment["VIVEBRUSH_TEST_FEED"],
+        if let address = ProcessInfo.processInfo.environment["VIBEBRUSH_TEST_FEED"],
            let url = URL(string: address), ["127.0.0.1", "localhost"].contains(url.host ?? ""),
            Self.isValidFeedURL(address) {
             return address
@@ -156,7 +156,7 @@ final class AppUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
         case Int(SUError.installationCanceledError.rawValue):
             return "업데이트 설치를 취소했습니다. 다시 시도할 수 있습니다."
         case Int(SUError.runningFromDiskImageError.rawValue), Int(SUError.runningTranslocated.rawValue):
-            return "ViveBrush.app을 응용 프로그램 폴더로 옮긴 뒤 다시 실행하세요."
+            return "VibeBrush.app을 응용 프로그램 폴더로 옮긴 뒤 다시 실행하세요."
         default:
             return error.localizedDescription
         }
@@ -168,7 +168,7 @@ private struct UpdateSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Label("ViveBrush 업데이트", systemImage: "arrow.triangle.2.circlepath")
+            Label("VibeBrush 업데이트", systemImage: "arrow.triangle.2.circlepath")
                 .font(.title2.bold())
             Text("현재 버전 \(updater.currentVersion) (빌드 \(updater.currentBuild))").foregroundStyle(.secondary)
             Text(updater.status)
@@ -183,7 +183,7 @@ private struct UpdateSettingsView: View {
                     .buttonStyle(.borderedProminent)
                     .disabled(updater.isBusy)
                 Spacer()
-                Link("릴리즈 보기", destination: URL(string: "https://github.com/thoughtest/vivebrush/releases")!)
+                Link("릴리즈 보기", destination: URL(string: "https://github.com/thoughtest/vibebrush/releases")!)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

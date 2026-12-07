@@ -11,7 +11,7 @@ project_dir="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$project_dir"
 swift package resolve
 tool="$project_dir/.build/artifacts/sparkle/Sparkle/bin/generate_keys"
-account="com.vivebrush.app.updates"
+account="com.vibebrush.app.updates"
 configured_key="$(/usr/libexec/PlistBuddy -c 'Print :SUPublicEDKey' Resources/Info.plist)"
 
 if [[ -z "$configured_key" ]]; then

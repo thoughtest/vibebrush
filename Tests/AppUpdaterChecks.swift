@@ -38,10 +38,10 @@ struct AppUpdaterChecks {
     private static func checkConfigurationValidation() {
         let validKey = Data(repeating: 0x42, count: 32).base64EncodedString()
         let validFeed = "https://example.com/appcast.xml"
-        let appPath = "/Applications/ViveBrush.app"
+        let appPath = "/Applications/VibeBrush.app"
         let missingKeyMessage = "이 개발 빌드에서는 업데이트를 사용할 수 없습니다. 릴리즈 페이지를 확인하세요."
         let invalidFeedMessage = "업데이트 서버 주소가 설정되지 않았습니다. 릴리즈 페이지를 확인하세요."
-        let volumesMessage = "먼저 ViveBrush.app을 응용 프로그램 폴더로 옮겨 실행하세요."
+        let volumesMessage = "먼저 VibeBrush.app을 응용 프로그램 폴더로 옮겨 실행하세요."
 
         precondition(
             AppUpdater.configurationError(publicKey: nil, feedURL: validFeed, bundlePath: appPath) == missingKeyMessage,
@@ -77,7 +77,7 @@ struct AppUpdaterChecks {
             AppUpdater.configurationError(
                 publicKey: validKey,
                 feedURL: validFeed,
-                bundlePath: "/Volumes/ViveBrush/ViveBrush.app"
+                bundlePath: "/Volumes/VibeBrush/VibeBrush.app"
             ) == volumesMessage,
             "Disk image bundle path must fail configuration validation"
         )
