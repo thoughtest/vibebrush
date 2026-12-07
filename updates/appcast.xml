@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   <channel>
     <title>ViveBrush Updates</title>
     <item>
-      <title>ViveBrush 0.2.0</title>
-      <pubDate>Fri, 13 Nov 2026 13:31:45 GMT</pubDate>
+      <title>ViveBrush 0.2.1</title>
+      <pubDate>Mon, 07 Dec 2026 02:16:02 GMT</pubDate>
       <sparkle:minimumSystemVersion>14.0.0</sparkle:minimumSystemVersion>
       <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-      <sparkle:version>4</sparkle:version>
-      <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
-      <description>서명된 앱 내 업데이트 확인·설치·재시작, 수동 색 선택과 자동 색상 옵션을 제공합니다.</description>
-      <enclosure url="https://github.com/thoughtest/vivebrush/releases/download/v0.2.0/ViveBrush-0.2.0-arm64.app.zip" length="1174300" type="application/octet-stream" sparkle:edSignature="CP0mrr155eniUYKtVk1X7oI7aCSbzULK/JFQWEQANja9T34W7OL1Q6dd4PzN82NGJraUMr7VJ0gkL63srwjuCg=="></enclosure>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>0.2.1</sparkle:shortVersionString>
+      <description>연필 메뉴에 **로그인 시 자동 시작** 옵션을 추가해 Mac 시작 시 ViveBrush를 자동으로 실행할 수 있습니다. 노치와 메뉴 막대 안전 영역을 반영해 판서 도구 모음이 가려지지 않도록 배치를 조정했습니다. 다른 앱으로 포커스가 이동하거나 Space를 전환할 때 판서 모드가 안전하게 종료됩니다. 판서 도구 모음 안쪽 빈 영역을 클릭할 때 배경으로 입력이 투과되거나 그려지지 않도록 막았습니다. 업데이트 창을 닫은 뒤 다시 열 때 최소화 상태이거나 화면에 보이지 않던 문제를 수정했습니다. 앱 아이콘(`AppIcon.icns`)을 추가하고 GitHub Actions CI 및 릴리즈 검증·배포 자동화를 개선했습니다. 새 Sparkle 업데이트 서명 키로 전환했습니다. 기존 v0.2.0 사용자는 이번 버전을 한 번 직접 설치하면 이후 버전부터 앱 내 자동 업데이트를 사용할 수 있습니다.</description>
+      <enclosure url="https://github.com/thoughtest/vivebrush/releases/download/v0.2.1/ViveBrush-0.2.1-arm64.app.zip" length="1482099" type="application/octet-stream" sparkle:edSignature="AA3VvgkDDUI1O2n5IGnIVZ56NrnMobsUIcvNs11cKUplClGHNdheFVl1Fnm7hxRn3UgEdqE/OLHQAqrOyZPYDw=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: vO+tGdAgVQsj4aVH8gJoc5DUfutTvuzTyPlYlhRRA80LRKVYMdCa6d8kwDWIZnW2SmViqitM2CA8u7NP1Uf9CA==
-length: 1265
+edSignature: UAyRiXgLnjcsVM6rL44TwcSKt5ukPCGZWHTBL3+jXhNUfe6Q9H7/Zg2STqaT6ufMIWn5J9O9Il4WcoKOtQ3cDQ==
+length: 2127
 -->
