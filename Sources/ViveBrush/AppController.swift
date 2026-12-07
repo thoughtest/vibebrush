@@ -18,6 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     @Published private(set) var hotKeyLabel = "⌥Tab"
     let drawing = DrawingState()
     let updater = AppUpdater()
+    let loginItem = LoginItemManager()
 
     private var windows: [NSWindow] = []
     private var keyMonitor: Any?
@@ -40,6 +41,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        updater.onWillInstallUpdate = { [weak loginItem] in
+            loginItem?.prepareForSparkleUpdate()
+        }
+        updater.onUpdateCycleDidNotInstall = { [weak loginItem] in
+            loginItem?.cancelSparkleUpdateRestore()
+        }
+        loginItem.restoreAfterUpdateIfNeeded()
         registerHotKey()
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             let handled = MainActor.assumeIsolated {
@@ -66,6 +74,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         NotificationCenter.default.addObserver(
             self, selector: #selector(applicationDidResignActive),
             name: NSApplication.didResignActiveNotification, object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(refreshLoginItemStatus),
+            name: NSApplication.didBecomeActiveNotification, object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(refreshLoginItemStatus),
+            name: NSMenu.didBeginTrackingNotification, object: nil
         )
         NSWorkspace.shared.notificationCenter.addObserver(
             self, selector: #selector(activeSpaceDidChange),
@@ -216,6 +232,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         if mode == .annotating {
             returnToStandby(restoreFocus: false)
         }
+    }
+
+    @objc private func refreshLoginItemStatus() {
+        loginItem.refresh()
     }
 }
 

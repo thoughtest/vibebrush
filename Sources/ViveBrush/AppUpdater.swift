@@ -8,6 +8,9 @@ final class AppUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
 
     let currentVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "개발 빌드"
     let currentBuild = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—"
+    var onWillInstallUpdate: (() -> Void)?
+    var onUpdateCycleDidNotInstall: (() -> Void)?
+
     private lazy var controller = SPUStandardUpdaterController(
         startingUpdater: false, updaterDelegate: self, userDriverDelegate: nil
     )
@@ -65,6 +68,7 @@ final class AppUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
         isBusy = true
         completionStatus = "업데이트 확인을 마쳤습니다."
         status = "새 버전을 확인하고 있습니다…"
+        onUpdateCycleDidNotInstall?()
         controller.checkForUpdates(nil)
     }
 
@@ -119,11 +123,13 @@ final class AppUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
 
     func updater(_ updater: SPUUpdater, willInstallUpdate item: SUAppcastItem) {
         status = "새 버전 \(item.displayVersionString)을 설치하고 앱을 다시 시작합니다…"
+        onWillInstallUpdate?()
     }
 
     func updater(_ updater: SPUUpdater, didFinishUpdateCycleFor updateCheck: SPUUpdateCheck, error: Error?) {
         isBusy = false
         if let error = error as NSError? {
+            onUpdateCycleDidNotInstall?()
             status = Self.message(for: error, currentVersion: currentVersion)
         } else {
             status = completionStatus
