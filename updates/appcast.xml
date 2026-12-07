@@ -2,19 +2,19 @@
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
 --><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
   <channel>
-    <title>ViveBrush Updates</title>
+    <title>VibeBrush Updates</title>
     <item>
-      <title>ViveBrush 0.2.1</title>
-      <pubDate>Mon, 07 Dec 2026 02:16:02 GMT</pubDate>
+      <title>VibeBrush 0.2.2</title>
+      <pubDate>Mon, 07 Dec 2026 02:23:38 GMT</pubDate>
       <sparkle:minimumSystemVersion>14.0.0</sparkle:minimumSystemVersion>
       <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-      <sparkle:version>6</sparkle:version>
-      <sparkle:shortVersionString>0.2.1</sparkle:shortVersionString>
-      <description>연필 메뉴에 **로그인 시 자동 시작** 옵션을 추가해 Mac 시작 시 ViveBrush를 자동으로 실행할 수 있습니다. 노치와 메뉴 막대 안전 영역을 반영해 판서 도구 모음이 가려지지 않도록 배치를 조정했습니다. 다른 앱으로 포커스가 이동하거나 Space를 전환할 때 판서 모드가 안전하게 종료됩니다. 판서 도구 모음 안쪽 빈 영역을 클릭할 때 배경으로 입력이 투과되거나 그려지지 않도록 막았습니다. 업데이트 창을 닫은 뒤 다시 열 때 최소화 상태이거나 화면에 보이지 않던 문제를 수정했습니다. 앱 아이콘(`AppIcon.icns`)을 추가하고 GitHub Actions CI 및 릴리즈 검증·배포 자동화를 개선했습니다. 새 Sparkle 업데이트 서명 키로 전환했습니다. 기존 v0.2.0 사용자는 이번 버전을 한 번 직접 설치하면 이후 버전부터 앱 내 자동 업데이트를 사용할 수 있습니다.</description>
-      <enclosure url="https://github.com/thoughtest/vivebrush/releases/download/v0.2.1/ViveBrush-0.2.1-arm64.app.zip" length="1482099" type="application/octet-stream" sparkle:edSignature="AA3VvgkDDUI1O2n5IGnIVZ56NrnMobsUIcvNs11cKUplClGHNdheFVl1Fnm7hxRn3UgEdqE/OLHQAqrOyZPYDw=="></enclosure>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>0.2.2</sparkle:shortVersionString>
+      <description>앱 이름, 프로젝트명, 번들 식별자(`com.vibebrush.app`) 및 GitHub 저장소 주소(`thoughtest/vibebrush`)를 **VibeBrush**로 변경했습니다. 연필 메뉴의 **로그인 시 자동 시작** 기능을 포함하며, 기존 `ViveBrush.app` 사용자는 이번 `VibeBrush 0.2.2` DMG를 한 번 직접 설치하면 이후 버전부터 앱 내 자동 업데이트를 사용할 수 있습니다.</description>
+      <enclosure url="https://github.com/thoughtest/vibebrush/releases/download/v0.2.2/VibeBrush-0.2.2-arm64.app.zip" length="1482127" type="application/octet-stream" sparkle:edSignature="Kqbpzy4BQN1S60usa+rLMQ+6C0m+Ks+OYeised3N0Ui/4Cf4Xz9RhqoxnbYpP7XJsFXrOHpeRjl19nsfejbEBg=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: UAyRiXgLnjcsVM6rL44TwcSKt5ukPCGZWHTBL3+jXhNUfe6Q9H7/Zg2STqaT6ufMIWn5J9O9Il4WcoKOtQ3cDQ==
-length: 2127
+edSignature: FMvXQDdwULbAqLz253lKcXBAAsUkYYSlt26tkRCwUdJ3KCmrG0FiWPlOO4qPuJrxMFG98zjRygNubtigr0mBAA==
+length: 1552
 -->
